@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Study Studios | Home</title>
+
+    <!-- Favicons cache a LOT. -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+
+<body>
+
+<!-- Navigation bar -->
+<nav>
+    <!--Complex logo-->
+    <div class="corner-icon"><img src="favicon.png" alt="Studyy icon"></div>
+
+    <div class="logo-wrapper">
+        <div class="logo">Study!</div>
+        <div class="logo-subtitle">Studios</div>
+    </div>
+
+
+    <div class="nav-links">
+        <a href="home.html" class="nav-button-2">Home</a>
+        <a href="study.html" class="nav-button">Study</a>
+        <a href="plan.html" class="nav-button">Plan</a>
+        <a href="notes.html" class="nav-button">Notes</a>
+    </div>
+    <div class="nav-account">
+        <a href="profile.html" class="nav-button-3">Profile</a>
+        <a href="#" class="nav-button" onclick="logout(); return false;">Logout</a>
+    </div>
+</nav>
+
+
+<!-- Wipey wipey -->
+<div class="title">
+
+<h1 class="wipe-text" id="welcome-text">Welcome!</h1>
+
+</div>
+
+<div class="second-container">
+<p class="second-title">What would you like to do today?</p>
+</div>
+
+<div class="button-container">
+<button class="sub-button-container red" onclick="window.location.href='study.html'">
+Study
+<br><p>Lock in and your future self will thank you.</p>
+</button>
+<button class="sub-button-container blue" onclick="window.location.href='plan.html'">
+Plan
+<br><p>Pave your own path to success!</p>
+</button>
+<button class="sub-button-container green" onclick="window.location.href='notes.html'">
+Notes
+<br><p>Write your heart out - or your school notes.</p>
+</button>
+</div>
+
+<div class="quote-container">
+
+<div class="qotd-title">Quote of the Day</div>
+<div class="quote" id="quote">"I'm a coin, flip me."</div>
+<div class="person" id="person">- GHN</div>
+
+</div>
+
+<script>
+    window.addEventListener("load", () => {
+        document.querySelectorAll(".wipe-text").forEach((element, index) => {
+            setTimeout(() => {
+                element.classList.add("is-visible");
+            }, index * 300);
+        });
+    });
+</script>
+
+</div>
+
+<!-- Hidden until changed by auth-guard.js -->
+<style>
+    body {
+        visibility: hidden;
+    }
+</style>
+
+<!-- Protection from auth-guard.js -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="auth-guard.js"></script>
+<script src="greets.js"></script>
+<script src="quotes.js"></script>
+<script src="home.js"></script>
+<script src="logout.js"></script>
+
+</body>
+
+</html>

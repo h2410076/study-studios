@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Study Studios | Change Password</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+
+<body class="sh-bg">
+    <nav>
+    
+    <!--Complex logo-->
+    <div class="corner-icon"><img src="favicon.png" alt="Studyy icon"></div>
+
+    <div class="logo-wrapper">
+        <div class="logo">Study!</div>
+        <div class="logo-subtitle">Studios</div>
+    </div>
+
+    <div class="nav-links">
+    </div>
+    <div class="nav-account">
+    </div>
+    </nav>
+
+    <main class="signin-page">
+    <div class="signin-box">
+        <h1>Change Password</h1>
+        <p>Set a new password for your account!</p>
+        <form id="change-pw-form">
+            <label><br>Current Password</label>
+            <input type="password" id="password-old" placeholder="Enter your current password..." required>
+            
+            <label>New Password</label>
+            <input type="password" id="password" placeholder="Enter your new password..." minlength=8 required>
+
+            <label>Confirm New Password</label>
+            <input type="password" id="confirm-password" placeholder="Enter your new password again..." required>
+
+            <button type="submit" class="nice-button">Change Password</button>
+
+            <!--Politely gives notif-->
+            <p id="change-pw-message" class="password-message" aria-live="polite"></p>
+        </form>
+
+        <div class="bottom-links-container">
+        <a href="about.html" class="bottom-links">What is Study Studios?</a>
+        
+        </div>
+    </div>
+</main>
+
+
+
+
+
+
+
+<!-- Supabase connection -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="auth-guard.js"></script>
+<script src="change-pw.js"></script>
+
+</body>
+
+</html>

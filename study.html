@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Study Studios | Study</title>
+
+    <!-- Favicons cache a LOT. -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+
+<body class="study-bg" id="study-bg">
+
+<div class="top-banner">
+    <button class="nice-button-2" onclick="window.location.href='home.html'">Back to Home</button>
+    <div class="clock-container">
+    <div id="clock" class="clock">00:00:00</div>
+    </div>
+    
+    <script>
+        function updateClock() {
+        const now = new Date();
+        const hours = String(now.getHours()).padStart(2, '0');
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        const seconds = String(now.getSeconds()).padStart(2, '0');
+        document.getElementById('clock').textContent = `${hours}:${minutes}:${seconds}`;
+        }
+        updateClock();
+        setInterval(updateClock, 100);
+    </script>
+</div>
+
+<div class="mid-banner">
+    <div id="calendar" class="calendar">1/1/0000</div>
+    <script>
+        const week = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+        const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        function updateCal() {
+            const now = new Date();
+            const day = String(now.getDate());
+            const month = months[now.getMonth()];
+            const year = String(now.getFullYear());
+            const weekday = week[now.getDay()];
+            document.getElementById('calendar').textContent = `${weekday}, ${day} ${month} ${year}`;
+        }
+        updateCal();
+        setInterval(updateCal, 100)
+    </script>
+</div>
+
+<div class="timer-container">
+    <div class="timer-input-container">
+    <input
+        type="text"
+        id="timer"
+        class="timer-display"
+        value="00:05:00"
+        readonly
+        autocomplete="off"
+    >
+    </div>
+
+    <div class="timer-buttons">
+        <button class="timer-button" id="start-button" onclick="startTimer()"><h1>▶</h1></button>
+        <button class="timer-button" id="pause-button" onclick="pauseTimer()"><h2>❚❚</h2></button>
+        <button class="timer-button reset-button" onclick="resetTimer()"><img src="reset.svg" alt="Reset"></button>
+    </div>
+</div>
+
+<div class="below-timer">
+
+<div class="switch-container" id="switch">
+<label class="switch">
+    <input type="checkbox" id="background" onclick="toggleBg()">
+    <span class="slider round"></span>
+</label>
+Dark Mode
+</div>
+
+<div class="switch-container" id="switch">
+<label class="switch">
+    <input type="checkbox" id="alarmSound" onclick="toggleAlarm()">
+    <span class="slider round"></span>
+</label>
+Alarm Sound
+</div>
+
+<div class="switch-container" id="switch">
+<label class="switch">
+    <input type="checkbox" id="musicSound" onclick="toggleMusic()">
+    <span class="slider round"></span>
+</label>
+Background Music
+</div>
+
+</div>
+
+<div class="below-timer-2" id="song-name">
+<!-- Js will handle this part -->
+</div>
+
+<!-- Protection from auth-guard.js -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="auth-guard.js"></script>
+<script src="music-list.js"></script>
+<script src="study.js"></script>
+
+</body>
+
+</html>

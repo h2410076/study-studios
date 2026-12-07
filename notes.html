@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Study Studios | Notes</title>
+
+    <!-- Favicons cache a LOT. -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+
+<body>
+
+<!-- Navigation bar -->
+<nav>
+    <!--Complex logo-->
+    <div class="corner-icon"><img src="favicon.png" alt="Studyy icon"></div>
+
+    <div class="logo-wrapper">
+        <div class="logo">Study!</div>
+        <div class="logo-subtitle">Studios</div>
+    </div>
+
+
+    <div class="nav-links">
+        <a href="home.html" class="nav-button-2">Home</a>
+        <a href="study.html" class="nav-button">Study</a>
+        <a href="plan.html" class="nav-button">Plan</a>
+        <a href="notes.html" class="nav-button">Notes</a>
+    </div>
+    <div class="nav-account">
+        <a href="profile.html" class="nav-button-3">Profile</a>
+        <a href="#" class="nav-button" onclick="logout(); return false;">Logout</a>
+    </div>
+</nav>
+
+
+<div class="notes-layout">
+
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">My Notebooks
+    <div class="notebook-list" id="notebook-list">
+        <!-- Notebook buttons will be generated here -->
+    </div>
+
+    <button class="add-notebook" onclick="createNotebook()">
+        + New Notebook
+    </button>
+</aside>
+
+
+
+
+
+<!-- EDITOR -->
+<main class="editor-container" id="editor-container">
+<div class="editor-paper" id="editor-paper">
+    <input type="text" class="notebook-title" id="notebook-title" maxlength="50" placeholder="Untitled">
+    <div class="title-line"></div>
+    <span class="save-status" id="save-status">All changes saved</span>
+    <textarea class="notebook-content" id="notebook-content" placeholder="Start writing..."></textarea>
+</div>
+<div class="editor-welcome" id="editor-welcome">
+    <img src="book.png" alt="Book image">
+    <h1>Your little corner of ideas.</h1>
+    <p>Select a notebook and start writing!</p>
+</div>
+</main>
+
+</div>
+
+
+<!-- Hidden until changed by auth-guard.js -->
+<style>
+    body {
+        visibility: hidden;
+    }
+</style>
+
+<!-- Protection from auth-guard.js -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="auth-guard.js"></script>
+<script src="logout.js"></script>
+<script src="notes.js"></script>
+
+</body>
+
+</html>

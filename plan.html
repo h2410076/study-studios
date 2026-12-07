@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head><meta charset="UTF-8">
+    <title>Study Studios | Plan</title>
+
+    <!-- Favicons cache a LOT. -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="favicon.png"></head>
+
+<body>
+
+<!-- Navigation bar -->
+<nav>
+    <!--Complex logo-->
+    <div class="corner-icon"><img src="favicon.png" alt="Studyy icon"></div>
+
+    <div class="logo-wrapper">
+        <div class="logo">Study!</div>
+        <div class="logo-subtitle">Studios</div>
+    </div>
+
+    <div class="nav-links">
+        <a href="home.html" class="nav-button-2">Home</a>
+        <a href="study.html" class="nav-button">Study</a>
+        <a href="plan.html" class="nav-button">Plan</a>
+        <a href="notes.html" class="nav-button">Notes</a>
+    </div>
+
+    <div class="nav-account">
+        <a href="profile.html" class="nav-button-3">Profile</a>
+        <a href="#" class="nav-button" onclick="logout(); return false;">Logout</a>
+    </div>
+</nav>
+
+<main class="plan-wrapper">
+<div class="tasks-container"><div class="plan-title">Tasks</div>
+    <div class="scroll-container" id="task-list">
+        <!-- This is where task stuff goes  -->
+    </div>
+    <div style="display: flex; flex-direction: row; justify-content: center; align-items: center;">
+        <button class="nice-button" id="new-task" >New Task</button>
+    </div>
+</div>
+<div class="projects-container"><div class="plan-title">Projects</div>
+    <div class="scroll-container" id="project-list">
+        <!-- This is where project stuff goes  -->
+    </div>
+    <div style="display: flex; flex-direction: row; justify-content: center; align-items: center;">
+        <button class="nice-button" id="new-project">New Project</button>
+    </div>
+</div>
+</main>
+
+<!-- Custom Popup -->
+<div class="popup-overlay" id="popup-overlay" hidden>
+    <div class="popup-box" role="dialog" aria-modal="true"
+        aria-labelledby="popup-title">
+        <h2 id="popup-title" class = "popup-header">Popup title</h2>
+        <div class="popup-message" id="popup-message"></div>
+
+        <form id="popup-form">
+            <div class="popup-fields" id="popup-fields">
+                <!-- Inputs are generated here -->
+            </div>
+            <div class="popup-error" id="popup-error"></div>
+            <div class="popup-buttons">
+                <button type="button" class="popup-cancel" id="popup-cancel">
+                    Cancel
+                </button>
+                <button type="submit" class="popup-confirm" id="popup-confirm">
+                    Confirm
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Protection from auth-guard.js -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="auth-guard.js"></script>
+<script src="logout.js"></script>
+<script src="popup.js"></script>
+<script src="plan.js"></script>
+
+</body>
+</html>

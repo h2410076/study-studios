@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Study Studios | Profile</title>
+
+    <!-- Favicons cache a LOT. -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+
+<body>
+
+<nav>
+    <!--Complex logo-->
+    <div class="corner-icon"><img src="favicon.png" alt="Studyy icon"></div>
+
+    <div class="logo-wrapper">
+        <div class="logo">Study!</div>
+        <div class="logo-subtitle">Studios</div>
+    </div>
+
+
+    <div class="nav-links">
+        <a href="home.html" class="nav-button-2">Home</a>
+        <a href="study.html" class="nav-button">Study</a>
+        <a href="plan.html" class="nav-button">Plan</a>
+        <a href="notes.html" class="nav-button">Notes</a>
+    </div>
+    <div class="nav-account">
+        <a href="profile.html" class="nav-button-3">Profile</a>
+        <a href="#" class="nav-button" onclick="logout(); return false;">Logout</a>
+    </div>
+</nav>
+
+<div class="name-container">
+<input placeholder="Your name here" class="name-input" id="name-input">
+<button class="nice-button-3" onclick="saveName();">Save Name</button>
+<button class="nice-button-3 left-gap" onclick="window.location.href='change-pw.html'">Change Password</button>
+</div>
+
+<h1 class="stats-title">Statistics</h1>
+
+<div class="long-div level-container">
+<div class="col-arrange">
+
+Total time spent studying
+<div class="big-time-count" id="total-time">0h 0min</div>
+<progress value="0" max="100" class="level-bar" id="level-bar"></progress>
+
+<div class="level-label" id="level-label">Level 1 • Beginner</div>
+<div class="next-level" id="next-level">1h 0min to the next level</div>
+
+</div>
+</div>
+
+<div class="long-div">
+
+<div class="small-stats">Today's study time
+    <div class="small-time-count" id="today-time">0h 0min</div>
+</div>
+
+<div class="small-stats">Personal best (in a day)
+    <div class="small-time-count" id="pb-time">0h 0min</div>
+</div>
+
+</div>
+
+<!-- Protection from auth-guard.js -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="auth-guard.js"></script>
+<script src="logout.js"></script>
+<script src="levels.js"></script>
+<script src="profile.js"></script>
+
+</body>
+
+</html>
